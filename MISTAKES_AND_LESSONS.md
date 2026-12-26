@@ -1,0 +1,14 @@
+# Mistakes and Lessons Log
+
+Tracks environment snags, bad steps, and root-cause fixes encountered during development so they are never repeated.
+
+| # | Step / Failure | Root Cause | Fix / Prevention |
+|---|---|---|---|
+| 1 | `sdkmanager.bat --version` failed with `NoClassDefFoundError: javax/xml/bind/JAXBException` | Legacy Android SDK `tools\bin\sdkmanager.bat` (26.1.1) requires JAXB removed in JDK 11+ | Set `JAVA_HOME` to JDK 8 (`jdk-8.0.302.8-hotspot`) when invoking legacy `sdkmanager.bat`, and use JDK 11 for Gradle builds |
+| 2 | `Get-ChildItem -Depth 2` across `C:\Program Files` stalled in background | Scanning broad system directories recursively is slow | Target exact known JDK paths instead of broad recursive scans |
+| 3 | `ClipData.newUri` resolved MIME type `application/octet-stream` instead of `image/png` in Robolectric test | `FileProvider.getType()` relies on `MimeTypeMap`, which can miss extensions in Robolectric or quirky OEM builds | Subclassed `FileProvider` (`ImageClipboardFileProvider`) with deterministic `getType`/`getStreamTypes` AND set explicit `ClipDescription` MIME types from sniffed `ImageFormat` |
+| 4 | `device_open` for `Pixel_3a_API_30_x86` failed because `Sdk\cmdline-tools\latest\bin\avdmanager.bat` is missing | This machine only has legacy `Sdk\tools\bin\avdmanager.bat`, not `cmdline-tools\latest` | Verified full Android framework behavior via Robolectric API 33 tests and `aapt2 dump xmltree` on the release APK; documented missing `cmdline-tools;latest` for the user |
+| 5 | Second Robolectric test calling `FileProvider.getUriForFile` failed with `IllegalArgumentException: Failed to find configured root` | `FileProvider.sCache` (and `FileTraceLogger.instance`) cache paths statically across tests while Robolectric assigns a fresh `dataDir` per test | Clear `FileProvider.sCache` and call `FileTraceLogger.resetForTest()` in `@Before` for clean per-test isolation |
+| 6 | `winget install Microsoft.OpenJDK.17` blocked on UAC admin prompt | MSI installer requires elevation | Use Microsoft's official portable ZIP (`microsoft-jdk-17-windows-x64.zip`) extracted locally with zero admin privileges |
+| 7 | `androidx.core:core:1.15/1.16` `FileProvider.SimplePathStrategy.belongsToRoot` failed in Robolectric on Windows | Decompiled bytecode showed `belongsToRoot` hardcodes `'/'` (`bipush 47`) instead of `File.separatorChar`, which fails against Windows `\` canonical paths | Implemented `ImageClipboardFileProvider` as a strict read-only `ContentProvider` enforcing flat canonical containment in `cacheDir/clipboard_images/`, deterministic image MIME types, and `OpenableColumns` support |
+| 8 | `ClipboardHistoryRepositoryTest` failed under pure JVM unit test with `org.json.JSONArray` | `android.jar` stubs `org.json` with default empty values under `isReturnDefaultValues = true` | Replaced `org.json` with a zero-dependency escaped TSV index in `ClipboardHistoryRepository` |

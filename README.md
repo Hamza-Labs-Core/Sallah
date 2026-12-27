@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/store/icon-512.png" alt="Sallah App Icon" width="120" />
+</p>
+
 # Sallah (سلة)
 
 **Share-menu image copy & private on-device image clipboard manager for Android.**

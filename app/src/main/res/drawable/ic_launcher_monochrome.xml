@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Tilted photo card rising out of the basket (monochrome themed icon) -->
+    <group
+        android:pivotX="54"
+        android:pivotY="50"
+        android:rotation="8">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M39,31h30c2.76,0 5,2.24 5,5v21h-4V36c0,-0.55 -0.45,-1 -1,-1H39c-0.55,0 -1,0.45 -1,1v21h-4V36C34,33.24 36.24,31 39,31z" />
+        <!-- Two-peak mountain inside frame -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M41,54l8,-11 6,7 5,-6 7,10H41z" />
+        <!-- Sun circle -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M60,40m-3,0a3,3 0,1 1,6 0a3,3 0,1 1,-6 0" />
+    </group>
+    <!-- Minimalist basket/tray front silhouette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M29,57h13c1.6,0 2.6,0.9 3.4,2.2 0.8,1.3 1.8,2.3 3.6,2.3h10c1.8,0 2.8,-1 3.6,-2.3 0.8,-1.3 1.8,-2.2 3.4,-2.2h13c2.2,0 3.7,2 3.1,4.1l-3.2,11.2c-0.7,2.4 -2.9,4.2 -5.4,4.2H34.5c-2.5,0 -4.7,-1.8 -5.4,-4.2L25.9,61.1C25.3,59 26.8,57 29,57z" />
+</vector>

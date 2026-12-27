@@ -9,7 +9,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.hamzalabs.khaznah"
+        applicationId = "com.hamzalabs.sallah"
         minSdk = 26
         targetSdk = 36
         versionCode = 2

@@ -1,4 +1,4 @@
-# Khaznah (خزنة)
+# Sallah (سلة)
 
 **Share-menu image copy & private on-device image clipboard manager for Android.**
 
@@ -15,7 +15,7 @@ Built for Android devices (including foldables like the **Moto Razr 2026 Fold**)
 - **100% Offline & Zero Permissions:** No `INTERNET` permission, no storage permissions, no Accessibility Service, no ads, no analytics.
 
 ## Tech Stack & Play Store Compliance
-- **Package ID:** `com.hamzalabs.khaznah`
+- **Package ID:** `com.hamzalabs.sallah`
 - **SDK:** `compileSdk 36` / `targetSdk 36` / `minSdk 26` (Android 8.0–16+)
 - **UI:** Jetpack Compose Material 3, mandatory Edge-to-Edge (`enableEdgeToEdge()`), adaptive foldable layout
 - **Architecture:** Kotlin, Coroutines, strict read-only `ContentProvider` (`ImageClipboardFileProvider`) with deterministic image MIME types, rotating file-backed tracing (`FileTraceLogger`)

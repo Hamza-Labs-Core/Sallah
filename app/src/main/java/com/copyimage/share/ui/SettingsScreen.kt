@@ -61,7 +61,7 @@ internal fun SettingsScreen(settings: CopySettings, entries: List<ClipHistoryEnt
             Options(listOf(10, 20, 50), settings.maxHistoryEntries, "") { value ->
                 model.changeSettings { it.copy(maxHistoryEntries = value) }
             }
-            Detail("The limit applies to unpinned images on your next copy. Pinned images are never automatically removed by Khaznah.")
+            Detail("The limit applies to unpinned images on your next copy. Pinned images are never automatically removed by Sallah.")
             HorizontalDivider()
             FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedButton(onClick = { clearAll = false }, enabled = entries.any { !it.isPinned }) {

@@ -53,7 +53,7 @@ internal fun ClipboardScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Column(Modifier.padding(end = 8.dp)) {
-                    PageTitle("Khaznah")
+                    PageTitle("Sallah")
                     Spacer(Modifier.height(6.dp))
                     val colors = MaterialTheme.colorScheme
                     Surface(shape = CircleShape, color = colors.tertiaryContainer, contentColor = colors.onTertiaryContainer) {

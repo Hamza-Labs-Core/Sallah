@@ -67,7 +67,7 @@ internal fun PasteScreen(model: ClipboardViewModel, busy: Boolean) {
     PageColumn("Paste Test", scroll) {
         Panel {
             Heading("Check the clipboard")
-            Detail("Copy an image, then tap below to preview it. Khaznah only checks when you ask.")
+            Detail("Copy an image, then tap below to preview it. Sallah only checks when you ask.")
             Button(onClick = {
                 val clip = runCatching { context.getSystemService(ClipboardManager::class.java)?.primaryClip }.getOrNull()
                 receive(clip?.firstContentUri(), null)

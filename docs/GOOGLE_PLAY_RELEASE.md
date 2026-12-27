@@ -1,4 +1,4 @@
-# Google Play Release Checklist — Khaznah (`com.hamzalabs.khaznah`)
+# Google Play Release Checklist — Sallah (`com.hamzalabs.sallah`)
 
 ## 1. Play Store 2026 Technical Compliance
 - **Target API:** `targetSdk = 36` (`compileSdk = 36`, `minSdk = 26`)
